@@ -1,0 +1,13 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  hooks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: test/hooks_test.sh
+      - name: JSON válido
+        run: for f in .claude-plugin/marketplace.json plugins/lorzu/.claude-plugin/plugin.json plugins/lorzu/.mcp.json plugins/lorzu/hooks/hooks.json; do jq -e . "$f" >/dev/null; done

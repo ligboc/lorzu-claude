@@ -1,0 +1,13 @@
+{
+  "name": "lorzu",
+  "owner": { "name": "Lorzu", "url": "https://lorzu.com" },
+  "metadata": { "description": "Plugins de Lorzu para Claude Code." },
+  "plugins": [
+    {
+      "name": "lorzu",
+      "source": "./plugins/lorzu",
+      "description": "Trabaja con Lorzu desde Claude Code: pedidos, confirmación, tareas y entregas, o la base de conocimiento de tu organización, según cómo trabaje.",
+      "version": "1.1.0"
+    }
+  ]
+}
