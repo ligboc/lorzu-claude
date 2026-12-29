@@ -150,6 +150,8 @@ cuáles se habla, pregunta.
 - **La entrega.** La tarea se programa en un worktree aparte, sin tocar tu rama ni tus cambios. Después de la
   revisión, sube esa rama y abre el pull request con tu propio acceso (`git` y `gh`), solo si es el mismo
   cambio que se revisó. Nunca integra ni fuerza, y tu acceso a GitHub no se envía a Lorzu.
+- **Antes de subir**, busca llaves y contraseñas en todos los commits que se van a publicar, también en los de
+  merge. Si encuentra algo, o no pudo leerlos todos, se detiene y no publica nada.
 - **Si no se puede publicar** (sin permiso, sin `gh` o fuera de GitHub), el cambio queda en su rama, en tu
   computador, y te dice dónde y qué pedir.
 - **Lo que se guarda.** Por cada tarea, el commit base y huellas de la rama y del parche. La llave de un solo

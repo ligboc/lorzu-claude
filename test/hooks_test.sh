@@ -417,7 +417,7 @@ check "lorzu-modelo: también lee todas las partes de las llamadas siguientes" '
 check "lorzu-modelo: devuelve la llamada de otro hilo sin contestarla" 'has "$modelo" "another \`thread_id\`: do **not** answer it" "\`call_id\`, \`session_id\`, \`role\`, \`recommended_level\` and \`thread_id\`"'
 check "lorzu-modelo: nunca habla por la persona" 'has "$modelo" "Never call \`reply\` or \`confirm\`" "**verbatim**"'
 check "lorzu-modelo: no fija modelo ni herramientas" '! sed -n "2,/^---$/p" "$modelo" | grep -qE "^(model|tools):"'
-check "la versión del plugin es 1.1.0 en los dos manifiestos" '[ "$(jq -r .version "$ROOT/plugins/lorzu/.claude-plugin/plugin.json")" = 1.1.0 ] && [ "$(jq -r .version "$ROOT/plugins/lorzu/.claude-plugin/plugin.json")" = "$(jq -r ".plugins[0].version" "$ROOT/.claude-plugin/marketplace.json")" ]'
+check "la versión del plugin es 1.1.1 en los dos manifiestos" '[ "$(jq -r .version "$ROOT/plugins/lorzu/.claude-plugin/plugin.json")" = 1.1.1 ] && [ "$(jq -r .version "$ROOT/plugins/lorzu/.claude-plugin/plugin.json")" = "$(jq -r ".plugins[0].version" "$ROOT/.claude-plugin/marketplace.json")" ]'
 
 wait "$folder" || fail=1
 trap 'rm -rf "$TMP"' EXIT
