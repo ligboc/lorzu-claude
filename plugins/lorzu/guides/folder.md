@@ -93,6 +93,9 @@ A result can bring several, each with `repo`, `branch`, `base_branch`, maybe `pu
    - `stopped secret`: have `lorzu-programador` rewrite the commits of the task that are not in GitHub yet,
      so that none has the value and the final change is the same, and run it again. Tell the person which
      files, never the value: if it was real, it is safer to replace it.
+   - `stopped not_scanned`: tell the person that the search for secrets could not be completed and that
+     nothing was published. If the clone is shallow or partial, they can complete it; then run the script
+     again, once. If it happens again, stop.
    - Any other `stopped`: tell the person what it says, and stop. If they prefer to leave the change on the
      computer, report `on_computer` with reason `other`.
 
