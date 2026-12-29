@@ -81,8 +81,35 @@ fi
   keep other "The change starts from commits that are only on this computer, and publishing it would publish them too. The person can push those first."
 
 # The review reads the final change. A secret that one commit adds and another removes would still go out.
-extra=$(comm -13 <(printf '%s\n' "$patch" | secret_lines) \
-  <(in_view log -p --format= --no-color --no-ext-diff --no-textconv --text --unified=0 "$DL_BASE..$COMMIT" -- 2>/dev/null | secret_lines))
+# commit_secrets leaves in $WORK/found, sorted, what looks like a secret in each commit to publish. It fails
+# if any of them could not be read: an incomplete search says nothing.
+commit_secrets() {
+  local commit parents parent first
+  in_view log -p --no-merges --format= --no-color --no-ext-diff --no-textconv --text --unified=0 \
+    "$DL_BASE..$COMMIT" -- >"$WORK/log" 2>/dev/null || return 1
+  secret_lines <"$WORK/log" >"$WORK/found" || return 1
+  # Of a merge, only what comes from none of its parents: what a parent brings is in its own commit, or was
+  # there before the task.
+  in_view rev-list --merges --parents "$DL_BASE..$COMMIT" -- >"$WORK/merges" 2>/dev/null || return 1
+  while read -r commit parents; do
+    first=yes
+    for parent in $parents; do
+      in_view diff --no-color --no-ext-diff --no-textconv --text --unified=0 "$parent" "$commit" -- \
+        >"$WORK/diff" 2>/dev/null || return 1
+      secret_lines <"$WORK/diff" >"$WORK/added" || return 1
+      if [ "$first" = no ]; then
+        comm -12 "$WORK/common" "$WORK/added" >"$WORK/both" && mv "$WORK/both" "$WORK/added" || return 1
+      fi
+      mv "$WORK/added" "$WORK/common" || return 1
+      first=no
+    done
+    cat "$WORK/common" >>"$WORK/found" || return 1
+  done <"$WORK/merges" || return 1
+  sort -u -o "$WORK/found" "$WORK/found"
+}
+commit_secrets ||
+  stop not_scanned "Not all the commits that would be published could be read, so the search for secrets was not completed. An incomplete clone (shallow or partial) can cause it. Nothing was pushed and the pull request was not opened."
+extra=$(comm -13 <(printf '%s\n' "$patch" | secret_lines) "$WORK/found")
 [ -z "$extra" ] || stop secret "A commit of the branch adds what seems a secret (a key, token or password) and another one removes it: $(secret_files "$extra"). Nothing was pushed."
 
 # --- GitHub ---
