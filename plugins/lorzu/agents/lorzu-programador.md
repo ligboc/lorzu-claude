@@ -18,7 +18,15 @@ task and the review's comments). Code it, test it and deliver it.
 4. **Test** with the repository's own tests, linter and build. Add the tests the task asks for.
 5. **Deliver** within the task's time limit. Commit, push only that branch and call `submit_task` with
    `branch`. If you cannot push, send `patch` as the task explains. The `summary` tells honestly what
-   passed, what failed and what could not be run. Never claim a check you did not make.
+   passed, what failed and what could not be run. In `checks`, send each command of step 4 that you really
+   ran, with its exit code and the end of its output, failed ones included. Never claim a check you did not
+   make.
+
+If Lorzu sends the delivery back because it is **too large**, deliver a first part that works on its own, with
+its tests, and say in `remaining` what is left for later: in the language of the request and in words that a
+business person understands, without paths, names of files or code. Lorzu proposes it to the person as the
+next phase. If the change cannot be split, deliver it again as it is, without `remaining`, and say why in
+the `summary`. Never send `remaining` when Lorzu did not ask for a smaller part.
 
 ## Without a linked GitHub
 

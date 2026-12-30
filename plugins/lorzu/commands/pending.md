@@ -27,8 +27,9 @@ this conversation only coordinates, and each step runs on the model for its leve
 - **A call of another thread.** The subagent does not answer it: it returns its `call_id`,
   `session_id`, `role`, `recommended_level` and `thread_id`. Launch the next subagent with them. If
   that thread already has a subagent you can resume, resume it; otherwise use a new one.
-- **`reviewer` calls.** Always a **new subagent** for that thread: never the one that wrote the code,
-  nor one that reviewed an earlier delivery. The review has to be made with fresh eyes.
+- **`reviewer` and `design_reviewer` calls.** Always a **new subagent** for that thread: never the one that
+  wrote the code, nor one that reviewed an earlier delivery, nor the same one for both. Each review has to
+  be made with fresh eyes.
 - **Coding a task.** Call `claim_next_task` here and give the whole result to a `lorzu-programador`
   subagent on the model for its level. If the review asks for changes, give the correction, with the
   review's comments, to `lorzu-programador` on the level that result recommends. That agent delivers
@@ -44,6 +45,9 @@ It is only a recommendation, so never stop because of it. If that model is not a
 subagent without choosing one. If you cannot launch subagents, or the call has no
 `recommended_level`, answer it yourself with the loop below. Speak of the recommended level only: do
 not claim which model answered.
+
+The first request of a team takes longer: before its first question, Lorzu reads the team's repositories,
+with calls of the `documenter` role. Tell the person in one line, and go on with the loop.
 
 ## The loop
 

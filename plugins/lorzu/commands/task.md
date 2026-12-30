@@ -21,10 +21,12 @@ Request: $ARGUMENTS
    `recommended_level` (the table in `/lorzu:pending`). If you cannot launch subagents, code it here
    with the same limits as that agent.
 6. Look at what comes back:
-   - A model call of another thread, such as Lorzu's review: launch a **new** `lorzu-modelo` subagent
-     for it. Never the one that wrote the code.
+   - A model call of another thread, such as Lorzu's reviews (`reviewer` and `design_reviewer`): launch a
+     **new** `lorzu-modelo` subagent for each one. Never the one that wrote the code.
    - Changes the review asks for: give them, with the task, to `lorzu-programador` on the level that
      result recommends, and deliver again.
+   - A delivery sent back for being too large: the same subagent splits it, on the level that result
+     recommends. What is left becomes the next phase; do not code it now.
    - A delivery stopped because it seems to add a secret: tell the person which files, never the
      value. Submit the same change again from here only if they say it is a false alarm. If it was
      real and is already out of the branch's commits, push the branch and submit it from here (or submit

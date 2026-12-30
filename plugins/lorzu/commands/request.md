@@ -22,4 +22,8 @@ What the person wants: $ARGUMENTS
 6. Call `confirm` only after the person has explicitly said yes to the proposal they read, with their
    exact words in `user_confirmation`. Claude Code will ask them once more, showing those words. If
    they reject it, do not insist: ask what they want to change.
-7. When the tasks are ready to code, tell the person that `/lorzu:task` takes the next one.
+7. A large request goes in **phases**. Lorzu first proposes the plan, which is confirmed with `kind: design` like
+   a technical proposal, and codes only the first phase. When its pull requests are merged, Lorzu proposes the
+   next one in the same request, and that one is confirmed without `kind`. The person can also ask to change
+   it, skip it or stop there: send that with `reply`, in their words. Each phase needs its own yes.
+8. When the tasks are ready to code, tell the person that `/lorzu:task` takes the next one.

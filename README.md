@@ -158,6 +158,11 @@ cuáles se habla, pregunta.
   uso con la que se envía el código no va en comandos ni en el estado del plugin. Sí queda en la
   conversación donde Lorzu la entregó y en el registro que Claude Code guarda de ella: vence a los 15 minutos.
 
+**Pedidos grandes** (desde la 1.2.0). Lorzu propone un plan por fases y construye una a la vez: confirmas el plan y
+después cada fase, cuando la anterior ya se integró. Si una entrega sale demasiado grande, el subagente entrega
+una primera parte y lo que falta queda como la fase siguiente. Con cada entrega van las comprobaciones que
+se corrieron, también las que fallaron.
+
 ```mermaid
 flowchart LR
   P[Persona] --> C[Conversación principal]

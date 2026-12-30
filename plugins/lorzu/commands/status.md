@@ -12,6 +12,8 @@ language, short:
 1. **First what waits for them**: a question to answer, a proposal to confirm, a paused request or a
    task ready to code. Say what each one needs. If Lorzu's question or proposal comes in the result,
    relay it verbatim.
+   A request in phases may wait for the yes to its next phase, or for someone to merge the last one: say
+   which, and in which phase it is.
 2. Then the rest, one line per request: title, status and links to its pull requests.
 
 If the result starts with `code_needed` (Lorzu waits for the code of this folder) or `deliver_task` (a
